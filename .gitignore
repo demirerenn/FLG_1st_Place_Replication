@@ -1,0 +1,71 @@
+# =====================================================================
+# .gitignore — FLG 1st Place Replication
+# Yalnızca kod, konfigürasyon ve raporlama git'lenir; ham veri,
+# checkpoint ve eğitim logları repo dışında tutulur.
+# =====================================================================
+
+# -------- Python --------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# -------- Sanal ortam --------
+venv/
+.venv/
+env/
+.env
+
+# -------- Veri (data_prep.py tarafından üretilir) --------
+# Ham/türetilmiş CSV'ler tekrarlanabilir olduğu için git'lenmez.
+data/*.csv
+data/*.json
+!data/.gitkeep
+
+# -------- Model checkpoint'leri (büyük binary) --------
+# E0/E1/E1p/E2/mini-E3 koşularının ağırlıkları + tahminleri.
+models/E0/
+models/E1/
+models/E1p/
+models/E2/
+models/v1_mse_cls_1024/
+models/v2_ordinal_mean_1024/
+models/v3_mse_attn_1536/
+models/v4_smoothl1_mean_1024/
+
+# Genel binary uzantıları
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+*.npy
+*.npz
+*.pkl
+*.h5
+
+# -------- Eğitim/çıkarsama logları --------
+logs/**
+!logs/.gitkeep
+
+# -------- HF cache ve geçici --------
+.cache/
+huggingface/
+wandb/
+mlruns/
+
+# -------- Editör / işletim sistemi --------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# -------- Docker --------
+.docker/

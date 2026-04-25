@@ -1,0 +1,20 @@
+# FLG 1st Place Replikasyonu — ASUS Ascent GX10 (DGX OS, ARM64) için.
+# PyTorch ARM wheel'i NVIDIA PyPI'dan gelir; sistemde kurulu DGX OS image
+# varsayılan olarak CUDA 12.x ile uyumludur.
+
+# --- Zorunlu ---
+torch>=2.3            # ARM64 wheel (NVIDIA index veya sistem paketi)
+transformers>=4.41
+tokenizers>=0.19
+sentencepiece>=0.1.99
+accelerate>=0.30
+safetensors>=0.4
+
+# --- Veri ---
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.3
+scipy>=1.11
+
+# --- İzleme (opsiyonel) ---
+tqdm>=4.66

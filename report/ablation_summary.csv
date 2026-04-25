@@ -1,0 +1,2 @@
+experiment,variant,oof_qwk_mean,oof_qwk_std,test_qwk,test_ci_lo,test_ci_hi
+E1,v2_ordinal_mean_1024,0.8158,0.012,0.8187,0.8108,0.8264

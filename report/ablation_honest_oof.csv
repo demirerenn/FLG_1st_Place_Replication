@@ -1,0 +1,2 @@
+experiment,variant,oof_total_mean,oof_total_std,oof_persuade_mean,oof_persuade_std,oof_kaggle_mean,oof_kaggle_std,bias_inflation
+E1,v2_ordinal_mean_1024,0.8158,0.012,0.8208,0.0165,0.8143,0.0082,0.0014

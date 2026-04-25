@@ -1,0 +1,29 @@
+{
+  "base": "E1p",
+  "new": "E1",
+  "variant": "v1_mse_cls_1024",
+  "protocol": "kaggle_only_subset_oof",
+  "note": "Honest OOF: sadece 4434 Kaggle-Only essay \u00fcst\u00fcnde fold-bazl\u0131 threshold opt + QWK. Persuade-fold-f se\u00e7ilim bias\u0131 bu protokolde tamamen elenir.",
+  "per_fold_base": [
+    0.7883828083202282,
+    0.7719968548657974,
+    0.7793503814230197,
+    0.7825865932265292,
+    0.7498894008544157
+  ],
+  "per_fold_new": [
+    0.8185726285732307,
+    0.8012435793457692,
+    0.8010415237720554,
+    0.8237150451159833,
+    0.8093978489769199
+  ],
+  "mean_base": 0.7744412077379981,
+  "std_base": 0.014946417631271065,
+  "mean_new": 0.8107941251567917,
+  "std_new": 0.010194741711047232,
+  "delta_mean": 0.03635291741879363,
+  "delta_std": 0.014683610971129258,
+  "wilcoxon_p": 0.03125,
+  "cohens_d": 2.47574779036264
+}

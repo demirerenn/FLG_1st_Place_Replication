@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------
+# FLG 1st Place Replikasyonu — Docker Compose  (ASUS Ascent GX10)
+# Kullanım (her komut konteynerin içinde `/workspace/Models/FLG_1st_Place_Replication/code/`
+# içinde çalışır):
+#   docker compose run --rm trainer                              # interaktif bash
+#   docker compose run --rm trainer bash run_all.sh              # tam pipeline
+#   docker compose run --rm trainer python data_prep.py
+#   docker compose run --rm trainer python train.py --variant v1_mse_cls_1024 --stage 1 --all-folds
+# ---------------------------------------------------------------------
+services:
+  trainer:
+    image: aes-thesis-trainer:latest
+    # Image'ı local'de kurmak istersen:  docker compose build trainer
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aes_trainer
+
+    # NVIDIA GB10 erişimi (modern docker 24+)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Daha eski docker için:   runtime: nvidia
+
+    ipc: host                # DataLoader num_workers>0 için shared-mem
+    shm_size: "64gb"
+    tty: true
+    stdin_open: true
+    working_dir: /workspace/Models/FLG_1st_Place_Replication/code
+
+    environment:
+      - HF_HOME=/workspace/.cache/huggingface
+      - TRANSFORMERS_CACHE=/workspace/.cache/huggingface/transformers
+      - TOKENIZERS_PARALLELISM=false
+      - CUDA_VISIBLE_DEVICES=0
+      - PYTHONUNBUFFERED=1
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+    # Mount'lar — host tarafındaki `docker compose up` çalıştırdığınız yer:
+    #   .../AES/Models/FLG_1st_Place_Replication/
+    # Bu nedenle parent'ı `../` üzerinden bind ediyoruz → konteyner içinde
+    # config.py'deki klasör hiyerarşisi birebir korunur.
+    volumes:
+      # Tüm `Models/` klasörünü bir arada bind et:
+      #   host:   C:\...\AES\Models
+      #   cont:   /workspace/Models
+      - ..:/workspace/Models
+
+      # HuggingFace cache'i kalıcı named volume
+      - hf_cache:/workspace/.cache/huggingface
+
+volumes:
+  hf_cache:
+    name: aes_hf_cache

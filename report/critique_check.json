@@ -1,0 +1,44 @@
+[
+  {
+    "experiment": "E0",
+    "test_qwk_LEAKY": 0.8145,
+    "test_qwk_OOF_GLOBAL": 0.8092,
+    "test_qwk_FLG_AVG": 0.8099,
+    "delta_LEAK_minus_FLG": 0.0045,
+    "thresholds_FLG_AVG": [
+      1.7727,
+      2.7289,
+      3.5181,
+      4.1221,
+      4.5996
+    ]
+  },
+  {
+    "experiment": "E1",
+    "test_qwk_LEAKY": 0.8246,
+    "test_qwk_OOF_GLOBAL": 0.8215,
+    "test_qwk_FLG_AVG": 0.8222,
+    "delta_LEAK_minus_FLG": 0.0025,
+    "thresholds_FLG_AVG": [
+      1.6964,
+      2.6771,
+      3.5769,
+      4.2178,
+      4.7287
+    ]
+  },
+  {
+    "experiment": "E2",
+    "test_qwk_LEAKY": 0.8234,
+    "test_qwk_OOF_GLOBAL": 0.8198,
+    "test_qwk_FLG_AVG": 0.8204,
+    "delta_LEAK_minus_FLG": 0.003,
+    "thresholds_FLG_AVG": [
+      1.5889,
+      2.6437,
+      3.5319,
+      4.1366,
+      4.6111
+    ]
+  }
+]

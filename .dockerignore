@@ -1,0 +1,17 @@
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.log
+models/**
+logs/**
+data/train_with_source.csv
+data/test_with_source.csv
+data/folds.csv
+data/persuade_pseudo.csv
+report/
+notebooks/
+.git/
+.gitignore
+*.swp
+.idea/
+.vscode/
